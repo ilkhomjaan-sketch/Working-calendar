@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abdusattor Working Calendar — Shaxsiy Boshqaruv Platformasi</title>
+  <meta name="description" content="Abdusattor uchun kundalik ishlarni boshqarish, rejalar tuzish va maqsadlarga erishishni kuzatish platformasi" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar" class="sidebar"></aside>
+    <main id="main-content" class="main-content">
+      <div class="loading-screen">
+        <div class="loader">
+          <div class="loader-ring"></div>
+          <div class="loader-ring"></div>
+          <div class="loader-ring"></div>
+        </div>
+        <p class="loader-text">Yuklanmoqda...</p>
+      </div>
+    </main>
+    <!-- AI Assistant Panel -->
+    <div id="ai-panel" class="ai-panel hidden">
+      <div class="ai-panel-header">
+        <div class="ai-panel-title">
+          <span class="ai-icon">🤖</span>
+          <span>AI Yordamchi</span>
+        </div>
+        <button id="ai-panel-close" class="ai-panel-close">&times;</button>
+      </div>
+      <div id="ai-messages" class="ai-messages"></div>
+      <div class="ai-input-area">
+        <textarea id="ai-input" placeholder="Savolingizni yozing..." rows="2"></textarea>
+        <button id="ai-send" class="ai-send-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
+        </button>
+      </div>
+    </div>
+    <!-- AI Toggle Button -->
+    <button id="ai-toggle" class="ai-toggle-btn" title="AI Yordamchi">
+      <span class="ai-toggle-icon">🤖</span>
+      <span class="ai-toggle-pulse"></span>
+    </button>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

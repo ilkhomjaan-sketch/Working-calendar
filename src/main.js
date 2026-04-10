@@ -23,9 +23,14 @@ import { renderDashboard } from './pages/dashboard.js';
 // INITIALIZATION
 // =============================================
 
-function init() {
+async function init() {
+  // Sync with cloud database
+  await Store.pullFromCloud();
+
   // Initialize default data
-  Store.initDefaults();
+  if (!Store.get('initialized')) {
+    Store.initDefaults();
+  }
 
   // Render sidebar
   renderSidebar();

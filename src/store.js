@@ -18,8 +18,38 @@ export const Store = {
   set(key, value) {
     try {
       localStorage.setItem(STORE_PREFIX + key, JSON.stringify(value));
+      this.pushToCloud();
       return true;
     } catch {
+      return false;
+    }
+  },
+
+  async pushToCloud() {
+    try {
+      const data = this.exportAll();
+      fetch('https://kvdb.io/QT1VT3NaBJ5G1ckeE1mLUb/kalendar_data', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+    } catch (e) {}
+  },
+
+  async pullFromCloud() {
+    try {
+      const res = await fetch('https://kvdb.io/QT1VT3NaBJ5G1ckeE1mLUb/kalendar_data');
+      if (res.ok) {
+        const data = await res.json();
+        if (data && Object.keys(data).length > 0 && data.initialized) {
+          Object.keys(data).forEach(key => {
+            localStorage.setItem(STORE_PREFIX + key, JSON.stringify(data[key]));
+          });
+          return true;
+        }
+      }
+      return false;
+    } catch (e) {
       return false;
     }
   },

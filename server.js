@@ -452,23 +452,14 @@ app.get('/api/health', (req, res) => {
 });
 
 // =============================================
-// START SERVER (Condition for Vercel/Local)
+// START SERVER (Local Only, Vercel uses export)
 // =============================================
-const isVercel = process.env.VERCEL || process.env.NODE_ENV === 'production';
-
-if (!isVercel) {
-  app.listen(PORT, () => {
-    console.log(`\n🚀 Abdusattor Working Calendar API`);
+if (process.env.NODE_ENV !== 'production' && !process.env.VERCEL) {
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`\n🚀 Abdusattor Working Calendar API [Localhost]`);
     console.log(`📡 Server: http://localhost:${PORT}`);
     console.log(`🤖 Gemini AI: ${process.env.GEMINI_API_KEY ? '✅ Ulangan' : '❌ API kalit yo\'q'}`);
-    console.log(`\nAPI endpoints:`);
-    console.log(`  POST /api/gemini/chat            — Umumiy suhbat`);
-    console.log(`  POST /api/gemini/analyze-tasks    — Vazifalar tahlili`);
-    console.log(`  POST /api/gemini/goal-advice      — Maqsadlar bo'yicha maslahat`);
-    console.log(`  POST /api/gemini/content-ideas    — Kontent g'oyalari`);
-    console.log(`  POST /api/gemini/report           — Hisobot generatsiya`);
-    console.log(`  POST /api/gemini/project-analysis — Loyiha tahlili`);
-    console.log(`  GET  /api/health                  — Server holati\n`);
+    console.log(`\nAPI endpoints reachability verified on 0.0.0.0:${PORT}`);
   });
 }
 

@@ -17,8 +17,7 @@
       "dest": "/server.js"
     },
     {
-      "src": "/(.*)\.(?:js|css|png|jpg|svg|ico|woff2?|ttf|json)$",
-      "dest": "/$1.$2"
+      "handle": "filesystem"
     },
     {
       "src": "/(.*)",
